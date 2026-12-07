@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using System;
 
 namespace Lesson_2_scaling
 {
@@ -10,14 +11,16 @@ namespace Lesson_2_scaling
         private SpriteBatch _spriteBatch;
 
         Rectangle window;
-        Rectangle blackRect;
-        Rectangle purpCirc;
-        Rectangle redRect;
-        
-        Rectangle topRect;
-        Rectangle halfRect;
-        Rectangle bottomRect;
-        Rectangle topCenterRect;
+        //Rectangle blackRect;
+        //Rectangle purpCirc;
+        //Rectangle redRect;
+
+        //Rectangle topRect;
+        //Rectangle halfRect;
+        //Rectangle bottomRect;
+        //Rectangle topCenterRect;
+        Texture2D parkingSpot;
+        Rectangle parkingSpotRec;
 
         SpriteFont textFont;
 
@@ -37,14 +40,16 @@ namespace Lesson_2_scaling
             window = new Rectangle(0, 0, 800, 600);
             _graphics.PreferredBackBufferWidth = window.Width;
             _graphics.PreferredBackBufferHeight = window.Height;
-            blackRect = new Rectangle(200, 450, 100, 25);
-            redRect = new Rectangle(50, 500, 100, 25);
-            purpCirc = new Rectangle(250, 50, 500, 500);
-            
-            topRect = new Rectangle(0, 0, window.Width, 15);
-            halfRect = new Rectangle(0, 100, window.Width/2, window.Height/2);
-            bottomRect = new Rectangle(0, window.Height-20, window.Width, 20);
-            topCenterRect = new Rectangle(window.Width/2, 0, window.Width/2, 20);
+            this.Window.Title = "Liminal Parking Lot";
+
+            //blackRect = new Rectangle(200, 450, 100, 25);
+            //redRect = new Rectangle(50, 500, 100, 25);
+            //purpCirc = new Rectangle(250, 50, 500, 500);
+
+            //topRect = new Rectangle(0, 0, window.Width, 15);
+            //halfRect = new Rectangle(0, 100, window.Width/2, window.Height/2);
+            //bottomRect = new Rectangle(0, window.Height-20, window.Width, 20);
+            //topCenterRect = new Rectangle(window.Width/2, 0, window.Width/2, 20);
 
             _graphics.ApplyChanges();
 
@@ -62,6 +67,7 @@ namespace Lesson_2_scaling
             circle = Content.Load<Texture2D>("Circle");
             rectangle = Content.Load<Texture2D>("Rectangle");
             textFont = Content.Load<SpriteFont>("TextFont");
+            parkingSpot = Content.Load<Texture2D>("parking_spot");
         }
 
         protected override void Update(GameTime gameTime)
@@ -78,16 +84,23 @@ namespace Lesson_2_scaling
             GraphicsDevice.Clear(Color.White);
             _spriteBatch.Begin();
 
-            _spriteBatch.Draw(rectangle, blackRect, Color.Black);
-            _spriteBatch.Draw(rectangle, redRect, Color.Red);
-            _spriteBatch.Draw(circle, purpCirc, Color.BlueViolet);
-            _spriteBatch.Draw(rectangle, topRect, Color.DeepPink);
-            _spriteBatch.Draw(rectangle, halfRect, Color.Gray);
-            _spriteBatch.Draw(rectangle, bottomRect, Color.MonoGameOrange);
-            _spriteBatch.Draw(rectangle, topCenterRect, Color.Blue);
+            //_spriteBatch.Draw(rectangle, blackRect, Color.Black);
+            //_spriteBatch.Draw(rectangle, redRect, Color.Red);
+            //_spriteBatch.Draw(circle, purpCirc, Color.BlueViolet);
+            //_spriteBatch.Draw(rectangle, topRect, Color.DeepPink);
+            //_spriteBatch.Draw(rectangle, halfRect, Color.Gray);
+            //_spriteBatch.Draw(rectangle, bottomRect, Color.MonoGameOrange);
+            //_spriteBatch.Draw(rectangle, topCenterRect, Color.Blue);
 
-            _spriteBatch.DrawString(textFont, "What's Up", new Vector2(100, 100), Color.Black);
+            //_spriteBatch.DrawString(textFont, "What's Up", new Vector2(100, 100), Color.Black);
 
+            for (int row = 0; row < 16; row++)
+            {
+                for (int wor = 0; wor < 16; wor++)
+                {
+                    _spriteBatch.Draw(parkingSpot, new Rectangle(0 + wor * 50, row * 50, 100, 100), Color.White);
+                }
+            }
             _spriteBatch.End();
             base.Draw(gameTime);
         }
