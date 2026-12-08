@@ -98,7 +98,7 @@ namespace Lesson_2_scaling
             {
                 for (int wor = 0; wor < 16; wor++)
                 {
-                    _spriteBatch.Draw(parkingSpot, new Rectangle(0 + wor * 50, row * 50, 100, 100), Color.White);
+                    _spriteBatch.Draw(parkingSpot, new Rectangle(0 + wor * 50, row * 100, 170, 100), Color.White);
                 }
             }
             _spriteBatch.End();
