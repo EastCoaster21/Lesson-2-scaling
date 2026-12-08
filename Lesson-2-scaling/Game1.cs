@@ -2,6 +2,7 @@
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using System;
+using System.Collections.Generic;
 
 namespace Lesson_2_scaling
 {
@@ -22,6 +23,17 @@ namespace Lesson_2_scaling
         Texture2D parkingSpot;
         Rectangle parkingSpotRec;
 
+        List<Texture2D> cars;
+        Texture2D carPlace;
+        Texture2D redCar;
+        Rectangle redCarRec;
+        Texture2D greenCar;
+        Rectangle greenCarRec;
+        Texture2D blueCar;
+        Rectangle blueCarRec;
+        Texture2D yellowCar;
+        Rectangle yellowCarRec;
+
         SpriteFont textFont;
 
         Texture2D rectangle;
@@ -41,6 +53,7 @@ namespace Lesson_2_scaling
             _graphics.PreferredBackBufferWidth = window.Width;
             _graphics.PreferredBackBufferHeight = window.Height;
             this.Window.Title = "Liminal Parking Lot";
+            cars = new List<Texture2D>() { yellowCar, redCar, greenCar, blueCar};
 
             //blackRect = new Rectangle(200, 450, 100, 25);
             //redRect = new Rectangle(50, 500, 100, 25);
@@ -68,6 +81,10 @@ namespace Lesson_2_scaling
             rectangle = Content.Load<Texture2D>("Rectangle");
             textFont = Content.Load<SpriteFont>("TextFont");
             parkingSpot = Content.Load<Texture2D>("parking_spot");
+            blueCar = Content.Load<Texture2D>("blue_car");
+            yellowCar = Content.Load<Texture2D>("yellow_car");
+            greenCar = Content.Load<Texture2D>("green_car");
+            redCar = Content.Load<Texture2D>("red_car");
         }
 
         protected override void Update(GameTime gameTime)
@@ -101,6 +118,12 @@ namespace Lesson_2_scaling
                     _spriteBatch.Draw(parkingSpot, new Rectangle(0 + wor * 50, row * 100, 170, 100), Color.White);
                 }
             }
+
+            _spriteBatch.Draw(greenCar, greenCarRec, Color.White);
+            _spriteBatch.Draw(yellowCar, yellowCarRec, Color.White);
+            _spriteBatch.Draw(blueCar, blueCarRec, Color.White);
+            _spriteBatch.Draw(redCar, redCarRec, Color.White);
+
             _spriteBatch.End();
             base.Draw(gameTime);
         }
