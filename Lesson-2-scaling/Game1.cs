@@ -15,7 +15,7 @@ namespace Lesson_2_scaling
         List<Texture2D> spawnedCars;
         List<Rectangle> carPositions;
         List<Rectangle> parkingSpots;
-        int numberOfCars = 15;
+        int numberOfCars;
 
         Rectangle window;
         //Rectangle blackRect;
@@ -74,27 +74,10 @@ namespace Lesson_2_scaling
             spawnedCars = new List<Texture2D>();
             carPositions = new List<Rectangle>();
 
+            numberOfCars = 15;
+
             _graphics.ApplyChanges();
 
-
-            base.Initialize();
-        }
-
-        protected override void LoadContent()
-        {
-            _spriteBatch = new SpriteBatch(GraphicsDevice);
-
-            textFont = Content.Load<SpriteFont>("TextFont");
-
-            // TODO: use this.Content to load your game content here
-            circle = Content.Load<Texture2D>("Circle");
-            rectangle = Content.Load<Texture2D>("Rectangle");
-            textFont = Content.Load<SpriteFont>("TextFont");
-            parkingSpot = Content.Load<Texture2D>("parking_spot");
-            blueCar = Content.Load<Texture2D>("blue_car");
-            yellowCar = Content.Load<Texture2D>("yellow_car");
-            greenCar = Content.Load<Texture2D>("green_car");
-            redCar = Content.Load<Texture2D>("red_car");
             for (int row = 0; row < 6; row++)
             {
                 for (int col = 0; col < 8; col++)
@@ -102,6 +85,9 @@ namespace Lesson_2_scaling
                     parkingSpots.Add(new Rectangle(col * 100, row * 100, 100, 100));
                 }
             }
+
+           
+            base.Initialize();// content is loaded
 
             cars = new List<Texture2D>() { yellowCar, redCar, greenCar, blueCar };
             List<Rectangle> availableSpots = new List<Rectangle>(parkingSpots);
@@ -118,8 +104,28 @@ namespace Lesson_2_scaling
 
                 spawnedCars.Add(cars[car]);
 
-                carPositions.Add(new Rectangle(selectedSpot.X + 25,selectedSpot.Y + 10,50,80));
+                carPositions.Add(new Rectangle(selectedSpot.X + 25, selectedSpot.Y + 10, 50, 80));
             }
+
+
+        }
+
+        protected override void LoadContent()
+        {
+            _spriteBatch = new SpriteBatch(GraphicsDevice);
+
+            textFont = Content.Load<SpriteFont>("TextFont");
+
+            // TODO: use this.Content to load your game content here
+            circle = Content.Load<Texture2D>("Circle");
+            rectangle = Content.Load<Texture2D>("Rectangle");
+            textFont = Content.Load<SpriteFont>("TextFont");
+            parkingSpot = Content.Load<Texture2D>("space (1)");
+            blueCar = Content.Load<Texture2D>("blue_car");
+            yellowCar = Content.Load<Texture2D>("yellow_car");
+            greenCar = Content.Load<Texture2D>("green_car");
+            redCar = Content.Load<Texture2D>("red_car");
+            
         }
 
         protected override void Update(GameTime gameTime)
