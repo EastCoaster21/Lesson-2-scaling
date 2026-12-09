@@ -11,6 +11,12 @@ namespace Lesson_2_scaling
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
 
+        Random generator;
+        List<Texture2D> spawnedCars;
+        List<Rectangle> carPositions;
+        List<Rectangle> parkingSpots;
+        int numberOfCars = 15;
+
         Rectangle window;
         //Rectangle blackRect;
         //Rectangle purpCirc;
@@ -52,8 +58,6 @@ namespace Lesson_2_scaling
             window = new Rectangle(0, 0, 800, 600);
             _graphics.PreferredBackBufferWidth = window.Width;
             _graphics.PreferredBackBufferHeight = window.Height;
-            this.Window.Title = "Liminal Parking Lot";
-            cars = new List<Texture2D>() { yellowCar, redCar, greenCar, blueCar};
 
             //blackRect = new Rectangle(200, 450, 100, 25);
             //redRect = new Rectangle(50, 500, 100, 25);
@@ -63,6 +67,12 @@ namespace Lesson_2_scaling
             //halfRect = new Rectangle(0, 100, window.Width/2, window.Height/2);
             //bottomRect = new Rectangle(0, window.Height-20, window.Width, 20);
             //topCenterRect = new Rectangle(window.Width/2, 0, window.Width/2, 20);
+
+            generator = new Random(); 
+            this.Window.Title = "Liminal Parking Lot";
+            parkingSpots = new List<Rectangle>();
+            spawnedCars = new List<Texture2D>();
+            carPositions = new List<Rectangle>();
 
             _graphics.ApplyChanges();
 
@@ -85,6 +95,31 @@ namespace Lesson_2_scaling
             yellowCar = Content.Load<Texture2D>("yellow_car");
             greenCar = Content.Load<Texture2D>("green_car");
             redCar = Content.Load<Texture2D>("red_car");
+            for (int row = 0; row < 6; row++)
+            {
+                for (int col = 0; col < 8; col++)
+                {
+                    parkingSpots.Add(new Rectangle(col * 100, row * 100, 100, 100));
+                }
+            }
+
+            cars = new List<Texture2D>() { yellowCar, redCar, greenCar, blueCar };
+            List<Rectangle> availableSpots = new List<Rectangle>(parkingSpots);
+
+            for (int i = 0; i < numberOfCars; i++)
+            {
+                int spot = generator.Next(availableSpots.Count);
+
+                Rectangle selectedSpot = availableSpots[spot];
+
+                availableSpots.RemoveAt(spot);
+
+                int car = generator.Next(cars.Count);
+
+                spawnedCars.Add(cars[car]);
+
+                carPositions.Add(new Rectangle(selectedSpot.X + 25,selectedSpot.Y + 10,50,80));
+            }
         }
 
         protected override void Update(GameTime gameTime)
@@ -111,12 +146,15 @@ namespace Lesson_2_scaling
 
             //_spriteBatch.DrawString(textFont, "What's Up", new Vector2(100, 100), Color.Black);
 
-            for (int row = 0; row < 16; row++)
+            foreach (Rectangle spot in parkingSpots)
             {
-                for (int wor = 0; wor < 16; wor++)
-                {
-                    _spriteBatch.Draw(parkingSpot, new Rectangle(0 + wor * 50, row * 100, 170, 100), Color.White);
-                }
+                _spriteBatch.Draw(parkingSpot, spot, Color.White);
+            }
+
+            // Draw randomly spawned cars
+            for (int i = 0; i < spawnedCars.Count; i++)
+            {
+                _spriteBatch.Draw(spawnedCars[i],carPositions[i],Color.White);
             }
 
             _spriteBatch.Draw(greenCar, greenCarRec, Color.White);
